@@ -42,12 +42,39 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .header { display: grid; grid-template-columns: auto 1fr auto; border-bottom: 1px solid var(--line); }
-.brand { font-family: var(--serif); font-weight: bold; font-size: 1.7rem; letter-spacing: -.08em; text-decoration: none; }
-.brand span { color: var(--green); }
-.header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem clamp(.9rem, 3vw, 2rem); padding-inline-end: .35rem; }
-.header nav a, .footer a { font-size: .9375rem; text-decoration: none; }
-.header nav a:hover, .footer a:hover { text-decoration: underline; }
-.header nav a[aria-current="page"] { color: var(--green); font-weight: 750; text-decoration: underline; }
+.brand {
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  inline-size: 4.5rem;
+  block-size: 3.875rem;
+  border-radius: .5rem;
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand:hover { background: #eaf1e9; }
+.brand canvas { display: none; inline-size: 100%; block-size: 100%; }
+.brand-rendered canvas { display: block; }
+.brand-rendered .brand-fallback { display: none; }
+.header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem; padding-inline-end: .35rem; }
+.header nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .55rem clamp(.65rem, 1.4vw, 1.1rem);
+  border-radius: .5rem;
+  color: var(--muted);
+  font-size: .9375rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.header nav a:hover { color: var(--green); background: #eaf1e9; }
+.header nav a[aria-current="page"] { color: var(--green); background: #e3eee4; box-shadow: inset 0 -2px var(--green); }
+.footer a { font-size: .9375rem; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
 .nav-cv {
   display: inline-flex;
   align-items: center;
@@ -239,7 +266,9 @@ h2 { font-size: clamp(2.25rem, 4.7vw, 3.75rem); line-height: 1; letter-spacing: 
 
 @media (max-width: 34rem) {
   .header { grid-template-columns: 1fr auto; gap: .7rem; padding-block: .6rem .8rem; }
-  .header nav { grid-row: 2; grid-column: 1 / -1; width: 100%; justify-content: space-between; gap: .35rem .5rem; padding: 0; }
+  .brand { inline-size: 3.55rem; block-size: 3.05rem; }
+  .header nav { grid-row: 2; grid-column: 1 / -1; width: 100%; justify-content: flex-start; gap: .2rem; padding: 0; }
+  .header nav a { padding-inline: .6rem; }
   .contact-methods { grid-template-columns: 1fr; }
 }
 
