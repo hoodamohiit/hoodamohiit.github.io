@@ -23,11 +23,22 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body, figure, p, h1, h2 { margin: 0; }
-body { display: flex; flex-direction: column; min-height: 100vh; }
+body { display: flex; flex-direction: column; min-height: 100vh; position: relative; isolation: isolate; }
 main { flex: 1; }
 a { color: inherit; text-underline-offset: .28em; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: .3rem; }
 img { max-width: 100%; height: auto; display: block; }
+
+.math-background { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.math-background span { position: absolute; color: #25664f; opacity: .19; font-family: "Source Serif 4", var(--serif); font-weight: 400; line-height: 1; }
+.math-background span:nth-child(1) { left: 5%; top: 19%; font-size: clamp(3rem, 6vw, 4.8rem); }
+.math-background span:nth-child(2) { left: 84%; top: 18%; font-size: clamp(2.4rem, 4.8vw, 3.6rem); }
+.math-background span:nth-child(3) { left: 91%; top: 51%; font-size: clamp(3rem, 6vw, 4.8rem); }
+.math-background span:nth-child(4) { left: 72%; top: 78%; font-size: clamp(2.9rem, 5.4vw, 4.2rem); }
+.math-background span:nth-child(5) { left: 37%; top: 87%; font-size: clamp(2.4rem, 4.8vw, 3.6rem); }
+.math-background span:nth-child(6) { left: 12%; top: 72%; font-size: clamp(2.4rem, 4.8vw, 3.6rem); }
+.math-background span:nth-child(7) { left: 58%; top: 29%; font-size: clamp(2.2rem, 3.6vw, 3rem); }
+.math-background span:nth-child(8) { left: 27%; top: 48%; font-size: clamp(2.2rem, 3.6vw, 3rem); }
 
 .layout { width: min(100% - clamp(2rem, 9vw, 9rem), 74rem); margin-inline: auto; }
 .skip-link { position: absolute; z-index: 1; top: 1rem; left: 1rem; padding: .65rem 1rem; background: var(--paper); }
@@ -293,10 +304,18 @@ h2 { font-size: clamp(2.25rem, 4.7vw, 3.75rem); line-height: 1; letter-spacing: 
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .math-background span { animation: math-drift 9s ease-in-out infinite alternate; }
+  .math-background span:nth-child(2n) { animation-duration: 12s; animation-delay: -4s; }
+  .math-background span:nth-child(3n) { animation-duration: 14s; animation-delay: -8s; }
   .page-illustration svg { animation: structure-float 7s ease-in-out infinite; }
   .page-illustration path { stroke-dasharray: 600; animation: structure-draw 8s ease-in-out infinite alternate; }
   .page-illustration circle { transform-box: fill-box; transform-origin: center; animation: structure-node 3s ease-in-out infinite alternate; }
   .page-illustration circle:nth-of-type(even) { animation-delay: -1.5s; }
+}
+
+@keyframes math-drift {
+  from { transform: translate3d(-4px, 10px, 0) rotate(-7deg); }
+  to { transform: translate3d(7px, -15px, 0) rotate(8deg); }
 }
 
 @keyframes structure-float {
@@ -316,7 +335,7 @@ h2 { font-size: clamp(2.25rem, 4.7vw, 3.75rem); line-height: 1; letter-spacing: 
 @media print {
   body { background: #fff; }
   .layout { width: 100%; }
-  .header, .portrait-group, .hero-actions, .footer, .skip-link { display: none; }
+  .header, .portrait-group, .hero-actions, .footer, .skip-link, .math-background { display: none; }
   .hero, .inner-page { display: block; break-inside: avoid; padding-block: 1rem; }
   h1 { font-size: 38pt; }
 }
