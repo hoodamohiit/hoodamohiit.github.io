@@ -220,7 +220,8 @@ h2 { font-size: clamp(2.25rem, 4.7vw, 3.75rem); line-height: 1; letter-spacing: 
   background: #fffefa;
 }
 .social-links a:hover { border-color: var(--green); background: #eef4ec; }
-.portrait-social { justify-content: center; margin-block-start: .85rem; }
+.portrait-social { justify-content: center; margin-block-start: .85rem; margin-inline-end: .85rem; }
+.portrait-social a { box-shadow: 0 2px 5px #1323210d; }
 .footer { color: var(--muted); border-top: 1px solid var(--line); }
 .footer small { font-size: .9375rem; }
 
@@ -232,6 +233,7 @@ h2 { font-size: clamp(2.25rem, 4.7vw, 3.75rem); line-height: 1; letter-spacing: 
   .portrait-group { width: 8.5rem; }
   .portrait-composition { padding-inline-end: .6rem; padding-block-end: .6rem; }
   .portrait-composition::before { inset: .6rem 0 0 .6rem; }
+  .portrait-social { margin-inline-end: .6rem; }
   .honors-list { grid-template-columns: 1fr; gap: 1rem; }
 }
 
