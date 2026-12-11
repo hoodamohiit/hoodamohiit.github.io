@@ -8,6 +8,8 @@
   <meta property="og:title" content="Mohit Hooda | Mathematics">
   <meta property="og:description" content="Academic portfolio of Mohit Hooda, M.Sc. Mathematics student at IIT Madras.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hoodamohiit.github.io/mohit-hooda.jpg">
+  <meta property="og:image:alt" content="Portrait of Mohit Hooda">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="./styles.css">
   <title>Mohit Hooda | Mathematics</title>
@@ -29,13 +31,36 @@
 
   <main class="layout" id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <figure class="headshot">
-        <img src="./mohit-hooda.jpg" width="400" height="400" alt="Portrait of Mohit Hooda" fetchpriority="high">
-      </figure>
+      <div class="portrait-group">
+        <figure class="portrait-composition">
+          <div class="headshot">
+            <img src="./mohit-hooda.jpg" width="400" height="400" alt="Portrait of Mohit Hooda" fetchpriority="high">
+          </div>
+        </figure>
+        <ul class="social-links portrait-social" aria-label="Social profiles">
+          <li>
+            <a href="https://in.linkedin.com/in/mohit-hooda-2026hooda" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
+              <img src="./assets/linkedin.svg" width="24" height="24" alt="">
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/hooda.mohit_/" aria-label="Instagram profile">
+              <img src="./assets/instagram.svg" width="24" height="24" alt="">
+            </a>
+          </li>
+        </ul>
+      </div>
       <div class="hero-content">
-        <p class="eyebrow">Mathematics · IIT Madras</p>
         <h1 id="hero-title">Mohit Hooda</h1>
-        <p>I’m an M.Sc. Mathematics student at IIT Madras with a background in mathematics and computer science from Maharshi Dayanand University.</p>
+        <p class="hero-position hero-affiliation">
+          <a class="affiliation-logo" href="https://www.iitm.ac.in/" aria-label="IIT Madras website">
+            <img src="./assets/iit-madras.png" width="32" height="32" alt="">
+          </a>
+          <a href="https://math.iitm.ac.in/btech.php?deg=4&amp;yr=2026" title="IIT Madras Department of Mathematics, M.Sc. 2026 student list">
+            Currently a postgraduate student at <span class="affiliation-name">IIT Madras</span>
+          </a>
+        </p>
+        <p class="hero-bio">I’m pursuing an M.Sc. in Mathematics. I earned my B.Sc. (Hons) in Mathematics with Computer Science and Statistics at Maharshi Dayanand University in 2025.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="./Mohit-Hooda-CV.pdf" download="Mohit-Hooda-CV.pdf">Download CV <span>PDF</span></a>
           <a class="button button-secondary" href="./education.html">Education</a>
