@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f4ef;
+  --ink: #17191d;
+  --muted: #4f535b;
+  --blue: #2440e8;
+  --acid: #edff68;
+  --line: #cbcbd0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: .35rem; }
+
+.frame { width: min(100% - clamp(2.5rem, 9vw, 9rem), 75rem); margin-inline: auto; }
+
+.site-header, .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 5.25rem;
+  font-size: .9375rem;
+}
+
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .55rem clamp(.85rem, 4vw, 2rem); }
+.site-header nav a, .site-footer a { text-decoration: none; }
+.site-header nav a:hover, .site-footer a:hover { text-decoration: underline; }
+.wordmark { font-size: 1.6rem; font-weight: 800; letter-spacing: -.065em; text-decoration: none; }
+.wordmark span, h1 span { color: var(--blue); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+}
+
+.eyebrow {
+  margin: 0 0 .9rem;
+  color: var(--blue);
+  font-weight: 750;
+  font-size: .9rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 1.45rem;
+  font-size: clamp(3.75rem, 9vw, 9rem);
+  font-weight: 800;
+  line-height: .85;
+  letter-spacing: -.095em;
+}
+
+.intro-description { color: var(--muted); margin: 0 0 1.65rem; font-size: clamp(1rem, 2vw, 1.25rem); line-height: 1.55; }
+
+.button {
+  display: inline-block;
+  padding: .8rem 1.2rem .9rem;
+  border: 1px solid var(--ink);
+  border-radius: 2rem;
+  font-size: .9375rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover { color: var(--paper); background: var(--ink); }
+
+.art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.12;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--blue);
+  background-image: linear-gradient(#ffffff20 1px, transparent 1px), linear-gradient(90deg, #ffffff20 1px, transparent 1px);
+  background-size: 2.15rem 2.15rem;
+  background-position: center;
+  color: var(--paper);
+  container-type: inline-size;
+}
+
+.art-ring {
+  position: absolute;
+  z-index: -1;
+  inset: auto;
+  width: 71%;
+  aspect-ratio: 1;
+  border: 1px solid #ffffff85;
+  border-radius: 50%;
+}
+
+.art-ring-small { width: 52%; }
+
+.monogram {
+  transform: translate(-.04em, -.085em) rotate(-10deg);
+  font-size: 36cqi;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.12em;
+}
+
+.monogram span { color: var(--acid); }
+
+.profile-section {
+  display: grid;
+  grid-template-columns: .6fr 1fr;
+  gap: 1.25rem 3rem;
+  align-items: baseline;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1.5rem;
+}
+
+.profile-section h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -.07em; }
+.section-content { margin: 0; min-width: 0; }
+.section-content p { margin: 0; color: var(--muted); line-height: 1.6; }
+#about .section-content > p { max-width: 48ch; font-size: clamp(1.0625rem, 2vw, 1.3rem); }
+
+.skills, .entries { list-style: none; padding: 0; }
+.skills { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; }
+.skills li { border: 1px solid var(--line); border-radius: 2rem; padding: .3rem .8rem; font-size: .875rem; }
+.entries li + li { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.entries h3 { margin: 0 0 .2rem; font-size: clamp(1.0625rem, 2vw, 1.25rem); line-height: 1.3; }
+.entries .dates { margin-top: .25rem; font-size: .875rem; }
+
+.site-footer { color: var(--muted); border-top: 1px solid var(--line); }
+.site-footer small { font-size: inherit; }
+
+@media (max-width: 44rem) {
+  .site-header, .site-footer { min-height: 4.5rem; }
+  .hero, .profile-section { grid-template-columns: 1fr; }
+  h1 { font-size: clamp(3.75rem, 15vw, 6.5rem); }
+  .art { aspect-ratio: 1.28; }
+  .art-ring { width: 65%; }
+  .art-ring-small { width: 47%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
