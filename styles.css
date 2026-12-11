@@ -273,6 +273,15 @@ h2 { font-size: clamp(2.25rem, 4.7vw, 3.75rem); line-height: 1; letter-spacing: 
   .brand { inline-size: 3.55rem; block-size: 3.05rem; }
   .header nav { grid-row: 2; grid-column: 1 / -1; width: 100%; justify-content: flex-start; gap: .2rem; padding: 0; }
   .header nav a { padding-inline: .6rem; }
+  .hero { grid-template-columns: minmax(5.5rem, 7.5rem) minmax(0, 1fr); align-items: start; gap: .7rem 1rem; }
+  .hero-content { display: contents; }
+  .portrait-group { width: 100%; grid-column: 1; grid-row: 1 / span 2; }
+  .hero h1 { grid-column: 2; grid-row: 1; align-self: end; font-size: clamp(1.85rem, 8vw, 3rem); overflow-wrap: normal; }
+  .hero-position { grid-column: 2; grid-row: 2; margin: 0; font-size: .9375rem; line-height: 1.4; }
+  .hero-affiliation { align-items: flex-start; gap: .4rem; }
+  .affiliation-logo img { inline-size: 1.6rem; block-size: 1.6rem; }
+  .hero-bio { grid-column: 1 / -1; margin: .5rem 0; }
+  .hero-actions { grid-column: 1 / -1; }
   .contact-methods { grid-template-columns: 1fr; }
   .page-heading { align-items: flex-start; }
   .page-illustration { flex-basis: 5.5rem; }
